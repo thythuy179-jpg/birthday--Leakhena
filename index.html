@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d0f1f">
+<title>Happy Birthday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1d0f1f;--bg2:#3a1530;--ac:#ffb68a;--tx:#fff3ee;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--serif:'Fraunces',Georgia,serif;--sans:'DM Sans',-apple-system,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--tx);background:var(--bg) center/cover fixed;min-height:100vh;line-height:1.55;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(120% 80% at 50% 0,var(--bg2),transparent 70%);z-index:-1;opacity:.9}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.hero{text-align:center;padding:64px 20px 28px}
+.to{margin:0;opacity:.8;font-size:1rem}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.8rem,14vw,6rem);line-height:1;margin:.15em 0;color:var(--ac);letter-spacing:-.02em}
+.sub{max-width:32ch;margin:0 auto;font-family:var(--serif);font-style:italic;font-size:1.2rem;opacity:.92}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg),transparent);scrollbar-width:none}
+nav a{flex:none;color:var(--tx);text-decoration:none;font-size:.9rem;padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);backdrop-filter:blur(8px)}
+main{max-width:760px;margin:0 auto;padding:0 16px 120px}
+section{margin-top:44px;scroll-margin-top:64px}
+h2{font-family:var(--serif);font-weight:500;font-size:1.9rem;margin:0 0 6px}
+.intro{margin:0 0 18px;opacity:.8;white-space:pre-line}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;backdrop-filter:blur(10px)}
+.btn{background:var(--ac);color:#2a1020;border:0;border-radius:99px;padding:13px 24px;font-weight:700;min-height:46px}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.btn.sm{padding:8px 14px;min-height:36px;font-size:.85rem}
+.btn.red{background:#c0344f;color:#fff}
+.pre{white-space:pre-line}
+#cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+#cd div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 4px}
+#cd b{display:block;font-family:var(--serif);font-size:clamp(1.8rem,9vw,3rem);font-weight:500;color:var(--ac);line-height:1}
+#cd span{font-size:.75rem;opacity:.75}
+#fw{width:100%;height:340px;border-radius:22px;background:#0a0510;display:block;touch-action:none}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.env{display:block;margin:0 auto;width:min(100%,360px);aspect-ratio:3/2;background:linear-gradient(135deg,var(--ac),#f06a8d);border:0;border-radius:14px;font-size:3.5rem;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.letter{margin-top:18px;background:#fff8f0;color:#3a2230;border-radius:12px;padding:26px 22px;font-family:var(--serif);font-size:1.15rem;line-height:1.75;animation:pop .5s}
+.letter h3{margin:0 0 12px;font-weight:500;font-size:1.5rem}
+.letter .sig{text-align:right;font-style:italic;margin-top:16px}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.grid figure{margin:0;border-radius:16px;overflow:hidden;background:var(--card);cursor:pointer}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.grid figcaption{padding:8px 10px;font-size:.85rem}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:78vh;border-radius:12px}
+.q{font-family:var(--serif);font-size:1.35rem;margin:6px 0 16px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;min-height:48px}
+.opt.ok{background:#1f7a4d;border-color:#46d08b}.opt.no{background:#8a2a3c;border-color:#ff7a90}
+.tl{border-left:2px solid var(--ac);margin-left:8px;padding-left:20px}
+.tl .it{position:relative;margin-bottom:22px}
+.tl .it::before{content:"";position:absolute;left:-27px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--ac)}
+.tl small{color:var(--ac)}.tl h3{margin:2px 0 4px;font-family:var(--serif);font-weight:500;font-size:1.25rem}.tl p{margin:0;white-space:pre-line}
+.hearts{display:grid;gap:10px}
+.hearts .card{display:flex;gap:12px;align-items:flex-start;padding:16px}
+.wishes{columns:1;gap:12px}
+.wishes .card{break-inside:avoid;margin-bottom:12px;font-family:var(--serif);font-style:italic}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}.wishes{columns:2}.hearts{grid-template-columns:1fr 1fr}}
+#gear,#mus{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);font-size:1.3rem}
+#gear{right:16px}#mus{left:16px;display:none}
+#adm{position:fixed;inset:0;background:#160b18;z-index:60;display:none;flex-direction:column}
+#adm.on{display:flex}
+.ah{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px 8px}
+.ah b{font-family:var(--serif);font-size:1.3rem;font-weight:500}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 16px 10px;scrollbar-width:none}
+.tabs button{flex:none;border:1px solid var(--line);background:transparent;border-radius:99px;padding:8px 14px;font-size:.9rem}
+.tabs button.on{background:var(--ac);color:#2a1020;border-color:var(--ac)}
+.ab{flex:1;overflow-y:auto;padding:6px 16px calc(40px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.ab label{display:block;font-size:.8rem;opacity:.85;margin:10px 0 0}
+.ab input:not([type=checkbox]):not([type=color]),.ab textarea,.ab select{width:100%;margin-top:4px;background:#2a1a2e;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:16px}
+.ab textarea{min-height:110px;resize:vertical}
+.ab input[type=color]{width:100%;height:44px;margin-top:4px;border:0;background:none;padding:0}
+.ab .card{margin-top:12px}
+.ab h4{margin:16px 0 0;font-family:var(--serif);font-weight:500;font-size:1.1rem}
+.chk{display:flex!important;align-items:center;gap:10px;font-size:1rem!important}
+.thumbs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#fff;color:#222;padding:10px 16px;border-radius:99px;z-index:99;display:none;font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<audio id="au" loop></audio>
+<button id="mus" aria-label="Music">🎵</button>
+<button id="gear" aria-label="Admin panel">⚙️</button>
+<div id="lb"><img alt=""><p></p><button class="btn ghost">Close</button></div>
+<div id="adm"><div class="ah"><b>Admin panel</b><button class="btn sm" id="aclose">Done</button></div><div class="tabs" id="tabs"></div><div class="ab" id="ab"></div></div>
+<input type="file" id="pf" accept="image/*" hidden>
+<input type="file" id="mf" accept="audio/*" hidden>
+<input type="file" id="bf" accept="image/*" hidden>
+<input type="file" id="jf" accept="application/json" hidden>
+<div id="toast"></div>
+<script>
+const ORDER=['countdown','fireworks','letter','album','quiz','story','loves','wishes'];
+const DEF={her:'Alex',him:'Sam',title:'Happy Birthday',sub:'Made with love, just for you.',date:'2026-12-25',
+ bg:'#1d0f1f',bg2:'#3a1530',ac:'#ffb68a',tx:'#fff3ee',bgImg:'',music:'',
+ sec:{countdown:{on:1,title:'Birthday Countdown ⏳',intro:'Every second brings us closer to your day.'},
+ fireworks:{on:1,title:'Fireworks Surprise 🎆',intro:'Tap the sky or press the button.'},
+ letter:{on:1,title:'The Letter 💌',intro:'Tap the envelope to open it.'},
+ album:{on:1,title:'Secret Photo Album 📸',intro:'Tap a photo to see it bigger.'},
+ quiz:{on:1,title:'Love Quiz Game 🎮',intro:'How well do you know us?'},
+ story:{on:1,title:'Our Story 📖',intro:'The moments that made us.'},
+ loves:{on:1,title:'What I Love About You ❤️',intro:'A few of the many reasons.'},
+ wishes:{on:1,title:'Wishes 🌷',intro:'Birthday wishes, from my heart to yours.'}},
+ cdToday:'It is your birthday today! 🎉',fwMsg:'Happy Birthday! May every wish come true. 🎆',
+ letter:{title:'My dearest Alex,',body:'Today is all about you.\nThank you for every laugh, every hug and every quiet moment we share.\nI hope this year brings you everything you deserve and more.',sign:'Forever yours, Sam'},
+ photos:[],
+ quiz:[{q:'Where did we first meet?',a:['At a café','At school','Online','At a party'],c:0},{q:'What is my favourite thing to do with you?',a:['Watch movies','Go for walks','Cook together','Travel'],c:1},{q:'What is our song about?',a:['Summer','Love','Dancing','Home'],c:1}],
+ qWin:'You know us so well! 💖',qMid:'Not bad. We will make more memories! 😄',
+ story:[{d:'The beginning',t:'How we met',x:'A small moment that turned into everything.'},{d:'Our first trip',t:'Adventure together',x:'We got lost, laughed a lot and never wanted it to end.'}],
+ loves:['Your smile lights up every room.','You make me laugh when I need it most.','You are kind to everyone you meet.'],
+ wishes:['May your year be filled with joy and surprises.','Wishing you health, happiness and endless love.','May all your dreams bloom this year.']};
+let D,$=s=>document.querySelector(s),st,tab='gen';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)};
+/* storage */
+const idb=()=>new Promise((r,j)=>{const q=indexedDB.open('bday',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=j});
+async function load(){try{const db=await idb();return await new Promise(r=>{const q=db.transaction('k').objectStore('k').get('d');q.onsuccess=()=>r(q.result);q.onerror=()=>r()})}catch(e){try{return JSON.parse(localStorage.getItem('bday'))}catch(x){}}}
+function save(){clearTimeout(st);st=setTimeout(async()=>{try{const db=await idb();db.transaction('k','readwrite').objectStore('k').put(clone(D),'d')}catch(e){try{localStorage.setItem('bday',JSON.stringify(D))}catch(x){toast('Storage full. Remove a photo.')}}},300)}
+const get=p=>p.split('.').reduce((o,k)=>o==null?o:o[k],D);
+function set(p,v){const k=p.split('.'),l=k.pop();k.reduce((o,x)=>o[x],D)[l]=v}
+/* theme */
+function theme(){const s=document.documentElement.style;s.setProperty('--bg',D.bg);s.setProperty('--bg2',D.bg2);s.setProperty('--ac',D.ac);s.setProperty('--tx',D.tx);
+ document.body.style.backgroundImage=D.bgImg?`linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url(${D.bgImg})`:'none';
+ document.title=D.title+' '+D.her;const a=$('#au');if(D.music){if(a.getAttribute('src')!==D.music)a.src=D.music;$('#mus').style.display='block'}else{a.removeAttribute('src');$('#mus').style.display='none'}}
+/* sections */
+let Q={i:0,s:0,done:0,p:null};
+const B={
+countdown:()=>'<div id="cd"></div><p id="cdm" class="pre" style="text-align:center;margin-top:14px"></p>',
+fireworks:()=>`<canvas id="fw"></canvas><div class="row"><button class="btn" data-a="launch">Launch fireworks 🎆</button></div><p id="fwm" class="pre" style="font-family:var(--serif);font-size:1.3rem"></p>`,
+letter:()=>`<button class="env" data-a="open" aria-label="Open letter">💌</button><div id="lt"></div>`,
+album:()=>D.photos.length?`<div class="grid">${D.photos.map((p,i)=>`<figure data-a="photo" data-i="${i}"><img src="${p.src}" alt="${esc(p.cap)}">${p.cap?`<figcaption>${esc(p.cap)}</figcaption>`:''}</figure>`).join('')}</div>`:'<div class="card">No photos yet. Add some in the admin panel ⚙️</div>',
+quiz:()=>{if(!D.quiz.length)return'<div class="card">No questions yet.</div>';
+ if(Q.done){const w=Q.s>=Math.ceil(D.quiz.length*.6);return`<div class="card" style="text-align:center"><div class="q">You got ${Q.s} of ${D.quiz.length}</div><p class="pre">${esc(w?D.qWin:D.qMid)}</p><button class="btn" data-a="restart">Play again</button></div>`}
+ const q=D.quiz[Q.i];return`<div class="card"><small>Question ${Q.i+1} of ${D.quiz.length}</small><div class="q">${esc(q.q)}</div>${q.a.map((o,j)=>`<button class="opt ${Q.p!=null?(j==q.c?'ok':j==Q.p?'no':''):''}" data-a="ans" data-i="${j}" ${Q.p!=null?'disabled':''}>${esc(o)}</button>`).join('')}${Q.p!=null?`<button class="btn" data-a="next">${Q.i+1<D.quiz.length?'Next question':'See result'}</button>`:''}</div>`},
+story:()=>`<div class="tl">${D.story.map(s=>`<div class="it"><small>${esc(s.d)}</small><h3>${esc(s.t)}</h3><p>${esc(s.x)}</p></div>`).join('')}</div>`,
+loves:()=>`<div class="hearts">${D.loves.map(l=>`<div class="card"><span>❤️</span><span>${esc(l)}</span></div>`).join('')}</div>`,
+wishes:()=>`<div class="wishes">${D.wishes.map(w=>`<div class="card">🌷 ${esc(w)}</div>`).join('')}</div>`};
+function site(){
+ const on=ORDER.filter(k=>D.sec[k].on);
+ $('#app').innerHTML=`<header class="hero"><p class="to">${esc(D.title)}</p><h1>${esc(D.her)}</h1><p class="sub pre">${esc(D.sub)}</p></header><nav>${on.map(k=>`<a href="#s-${k}">${esc(D.sec[k].title)}</a>`).join('')}</nav><main>${on.map(k=>`<section id="s-${k}"><h2>${esc(D.sec[k].title)}</h2><p class="intro">${esc(D.sec[k].intro)}</p>${B[k]()}</section>`).join('')}</main>`;
+ if($('#cd'))tick();if($('#fw'))fwInit();
+}
+function tick(){const el=$('#cd');if(!el)return;const n=new Date(),p=(D.date||'').split('-').map(Number);if(p.length<3||!p[0]){el.innerHTML='';return}
+ const t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());let t=new Date(n.getFullYear(),p[1]-1,p[2]);
+ if(+t==+t0){el.innerHTML='';$('#cdm').textContent=D.cdToday;return}
+ if(t<t0)t=new Date(n.getFullYear()+1,p[1]-1,p[2]);
+ let s=Math.floor((t-n)/1000);const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);s%=60;
+ el.innerHTML=[[d,'days'],[h,'hours'],[m,'min'],[s,'sec']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');$('#cdm').textContent=''}
+setInterval(tick,1000);
+/* fireworks */
+let P=[],cv,cx,fwRun=0,raf;
+function fwInit(){cv=$('#fw');const r=devicePixelRatio||1,w=cv.clientWidth;cv.width=w*r;cv.height=340*r;cx=cv.getContext('2d');cx.scale(r,r);cx.fillStyle='#0a0510';cx.fillRect(0,0,w,340);
+ cv.onpointerdown=e=>{const b=cv.getBoundingClientRect();burst(e.clientX-b.left,e.clientY-b.top);shown()};if(!raf)loop()}
+function burst(x,y){const c=`hsl(${Math.random()*360},95%,65%)`;for(let i=0;i<70;i++){const a=Math.random()*6.283,v=Math.random()*4+1;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c})}}
+function shown(){const m=$('#fwm');if(m)m.textContent=D.fwMsg}
+function loop(){raf=requestAnimationFrame(loop);if(!cv||!cv.isConnected||!cx)return;const w=cv.clientWidth;cx.fillStyle='rgba(10,5,16,.22)';cx.fillRect(0,0,w,340);
+ P=P.filter(p=>p.l>0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.985;p.l-=.013;cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,2.5,2.5)});cx.globalAlpha=1;
+ if(fwRun>0){fwRun--;if(fwRun%18==0)burst(Math.random()*w*.8+w*.1,Math.random()*200+30)}}
+/* events */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.closest('#adm'))return;const a=t.dataset.a,i=+t.dataset.i;
+ if(a=='launch'){fwRun=420;shown()}
+ else if(a=='open'){const L=D.letter;$('#lt').innerHTML=`<div class="letter"><h3>${esc(L.title)}</h3><div class="pre">${esc(L.body)}</div><div class="sig">${esc(L.sign)}</div></div>`;t.style.display='none'}
+ else if(a=='photo'){const p=D.photos[i],l=$('#lb');l.querySelector('img').src=p.src;l.querySelector('p').textContent=p.cap;l.classList.add('on')}
+ else if(a=='ans'){Q.p=i;if(i==D.quiz[Q.i].c)Q.s++;qr()}
+ else if(a=='next'){Q.p=null;if(++Q.i>=D.quiz.length)Q.done=1;qr()}
+ else if(a=='restart'){Q={i:0,s:0,done:0,p:null};qr()}});
+function qr(){$('#s-quiz').innerHTML=`<h2>${esc(D.sec.quiz.title)}</h2><p class="intro">${esc(D.sec.quiz.intro)}</p>`+B.quiz()}
+$('#lb').onclick=()=>$('#lb').classList.remove('on');
+$('#mus').onclick=()=>{const a=$('#au');a.paused?a.play().catch(()=>toast('Could not play this audio')):a.pause()};
+/* admin */
+const TABS=[['gen','General'],['look','Look & music'],['sec','Sections'],['txt','Messages'],['photos','Photos'],['quiz','Quiz'],['story','Story'],['loves','Loves'],['wishes','Wishes'],['data','Data']];
+const I=(p,l,t)=>{const v=get(p);if(t=='ta')return`<label>${l}<textarea data-p="${p}">${esc(v)}</textarea></label>`;
+ if(t=='chk')return`<label class="chk"><input type="checkbox" data-p="${p}" ${v?'checked':''}> ${l}</label>`;
+ return`<label>${l}<input type="${t||'text'}" data-p="${p}" value="${esc(v)}"></label>`};
+const del=(k,i)=>`<button class="btn red sm" data-x="del" data-k="${k}" data-i="${i}">Delete</button>`;
+const add=(k,l)=>`<div class="row"><button class="btn" data-x="add" data-k="${k}">+ ${l}</button></div>`;
+const A={
+gen:()=>I('her','Birthday person name')+I('him','Your name')+I('date','Birthday date (month and day repeat every year)','date')+I('title','Top line')+I('sub','Subtitle','ta')+I('cdToday','Message on the birthday itself','ta')+I('fwMsg','Fireworks message','ta'),
+look:()=>`<h4>Colors</h4>${I('bg','Background','color')}${I('bg2','Glow','color')}${I('ac','Accent','color')}${I('tx','Text','color')}
+<h4>Background image</h4><div class="row"><button class="btn sm" data-x="bgup">Upload image</button>${D.bgImg?'<button class="btn red sm" data-x="bgdel">Remove</button>':''}</div>
+<h4>Music</h4>${I('music','Music link (mp3 URL)')}<div class="row"><button class="btn sm" data-x="mup">Upload audio file</button>${D.music?'<button class="btn red sm" data-x="mdel">Remove music</button>':''}</div><p style="opacity:.7;font-size:.85rem">Visitors start music with the 🎵 button.</p>`,
+sec:()=>ORDER.map(k=>`<div class="card">${I('sec.'+k+'.on','Show this section','chk')}${I('sec.'+k+'.title','Title')}${I('sec.'+k+'.intro','Intro text','ta')}</div>`).join(''),
+txt:()=>I('letter.title','Letter greeting')+I('letter.body','Letter message','ta')+I('letter.sign','Letter signature')+I('qWin','Quiz result: great score','ta')+I('qMid','Quiz result: other scores','ta'),
+photos:()=>`<div class="row"><button class="btn" data-x="padd">+ Add photos</button></div>`+(D.photos.length?`<div class="thumbs">${D.photos.map((p,i)=>`<div class="card"><img src="${p.src}" alt="">${I('photos.'+i+'.cap','Caption')}<div class="row"><button class="btn sm" data-x="prep" data-i="${i}">Replace</button>${del('photos',i)}</div></div>`).join('')}</div>`:'<p>No photos yet.</p>'),
+quiz:()=>D.quiz.map((q,i)=>`<div class="card">${I('quiz.'+i+'.q','Question '+(i+1))}${q.a.map((_,j)=>I('quiz.'+i+'.a.'+j,'Answer '+'ABCD'[j])).join('')}<label>Correct answer<select data-n="1" data-p="quiz.${i}.c">${[0,1,2,3].map(j=>`<option value="${j}" ${q.c==j?'selected':''}>${'ABCD'[j]}</option>`).join('')}</select></label><div class="row">${del('quiz',i)}</div></div>`).join('')+add('quiz','Add question'),
+story:()=>D.story.map((s,i)=>`<div class="card">${I('story.'+i+'.d','Date or label')}${I('story.'+i+'.t','Title')}${I('story.'+i+'.x','Memory','ta')}<div class="row">${del('story',i)}</div></div>`).join('')+add('story','Add memory'),
+loves:()=>D.loves.map((s,i)=>`<div class="card">${I('loves.'+i,'Reason '+(i+1),'ta')}<div class="row">${del('loves',i)}</div></div>`).join('')+add('loves','Add reason'),
+wishes:()=>D.wishes.map((s,i)=>`<div class="card">${I('wishes.'+i,'Wish '+(i+1),'ta')}<div class="row">${del('wishes',i)}</div></div>`).join('')+add('wishes','Add wish'),
+data:()=>`<p>Everything saves automatically on this device. Use backup to move it to another phone.</p><div class="row"><button class="btn" data-x="exp">Download backup</button><button class="btn ghost" data-x="imp">Restore backup</button><button class="btn red" data-x="reset">Reset everything</button></div>`};
+function admin(){$('#tabs').innerHTML=TABS.map(t=>`<button class="${t[0]==tab?'on':''}" data-t="${t[0]}">${t[1]}</button>`).join('');const y=$('#ab').scrollTop;$('#ab').innerHTML=A[tab]();$('#ab').scrollTop=y}
+const NEW={quiz:()=>({q:'New question',a:['A','B','C','D'],c:0}),story:()=>({d:'Date',t:'Title',x:'Write the memory here.'}),loves:()=>'New reason',wishes:()=>'New wish'};
+let fi;
+$('#gear').onclick=()=>{$('#adm').classList.add('on');admin()};
+$('#aclose').onclick=()=>{$('#adm').classList.remove('on');site()};
+$('#adm').addEventListener('input',e=>{const el=e.target,p=el.dataset.p;if(!p)return;set(p,el.type=='checkbox'?el.checked:el.dataset.n?+el.value:el.value);save();theme()});
+$('#adm').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.t){tab=t.dataset.t;return admin()}
+ const x=t.dataset.x,k=t.dataset.k,i=+t.dataset.i;if(!x)return;
+ if(x=='add'){D[k].push(NEW[k]())}
+ else if(x=='del'){if(!confirm('Delete this?'))return;D[k].splice(i,1)}
+ else if(x=='padd'){fi=-1;$('#pf').multiple=true;return $('#pf').click()}
+ else if(x=='prep'){fi=i;$('#pf').multiple=false;return $('#pf').click()}
+ else if(x=='bgup')return $('#bf').click();
+ else if(x=='bgdel')D.bgImg='';
+ else if(x=='mup')return $('#mf').click();
+ else if(x=='mdel')D.music='';
+ else if(x=='exp'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='birthday-backup.json';a.click();return}
+ else if(x=='imp')return $('#jf').click();
+ else if(x=='reset'){if(!confirm('Reset all content and photos to defaults?'))return;D=clone(DEF)}
+ save();theme();admin()});
+const rd=(f,cb)=>{const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f)};
+function shrink(f,max,cb){rd(f,u=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82))};im.onerror=()=>toast('Could not read image');im.src=u})}
+$('#pf').onchange=e=>{[...e.target.files].forEach(f=>shrink(f,1100,u=>{if(fi>=0)D.photos[fi].src=u;else D.photos.push({src:u,cap:''});save();admin()}));e.target.value=''};
+$('#bf').onchange=e=>{const f=e.target.files[0];if(f)shrink(f,1600,u=>{D.bgImg=u;save();theme();admin()});e.target.value=''};
+$('#mf').onchange=e=>{const f=e.target.files[0];if(f)rd(f,u=>{D.music=u;save();theme();admin()});e.target.value=''};
+$('#jf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{D=merge(JSON.parse(r.result));save();theme();admin();toast('Backup restored')}catch(x){toast('Invalid backup file')}};r.readAsText(f);e.target.value=''};
+function merge(s){const d=clone(DEF);Object.keys(s||{}).forEach(k=>{if(k=='sec'||k=='letter'){Object.keys(s[k]).forEach(j=>{d[k][j]=k=='sec'?Object.assign(d.sec[j]||{},s.sec[j]):s[k][j]})}else d[k]=s[k]});return d}
+load().then(s=>{D=merge(s);theme();site()});
+</script>
+</body>
+</html>
